@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+
+// Secciones
+import Hero from '../components/sections/Hero.astro';
+import Brands from '../components/sections/Brands.astro';
+import About from '../components/sections/About.astro';
+import Services from '../components/sections/Services.astro';
+import Catalog from '../components/sections/Catalog.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import CTA from '../components/sections/CTA.astro';
+import Contact from '../components/sections/Contact.astro';
+import Footer from '../components/sections/Footer.astro';
+---
+
+<Layout title="VistaVisión Óptica | Especialistas en Salud Visual">
+  <Navbar />
+  
+  <main>
+    <Hero />
+    <Brands />
+    <About />
+    <Services />
+    <Catalog />
+    <Testimonials />
+    <CTA />
+    <Contact />
+  </main>
+  
+  <Footer />
+</Layout>
+
+<style is:global>
+  /* Animaciones globales */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+  
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+  
+  /* Estilos para la card flotante */
+  .floating-card {
+    animation: float 6s ease-in-out infinite;
+  }
+</style>
+
+<script>
+  // GSAP Animations
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  
+  gsap.registerPlugin(ScrollTrigger);
+  
+  // Hero animations
+  gsap.from('.hero-content', {
+    opacity: 0,
+    y: 50,
+    duration: 1,
+    ease: 'power3.out'
+  });
+  
+  gsap.from('.hero-image', {
+    opacity: 0,
+    x: 50,
+    duration: 1,
+    delay: 0.3,
+    ease: 'power3.out'
+  });
+  
+  gsap.from('.hero-stats > div', {
+    opacity: 0,
+    y: 30,
+    duration: 0.6,
+    stagger: 0.2,
+    delay: 0.5,
+    ease: 'power3.out'
+  });
+  
+  // Scroll animations for sections
+  const sections = document.querySelectorAll('section[id]');
+  
+  sections.forEach((section) => {
+    gsap.from(section.querySelectorAll('.animate-on-scroll'), {
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 80%',
+        toggleActions: 'play none none reverse'
+      },
+      opacity: 0,
+      y: 40,
+      duration: 0.8,
+      stagger: 0.15,
+      ease: 'power3.out'
+    });
+  });
+  
+  // Service cards hover effect
+  const serviceCards = document.querySelectorAll('.service-card');
+  serviceCards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      gsap.to(card, { y: -10, duration: 0.3, ease: 'power2.out' });
+    });
+    card.addEventListener('mouseleave', () => {
+      gsap.to(card, { y: 0, duration: 0.3, ease: 'power2.out' });
+    });
+  });
+  
+  // Product cards hover effect
+  const productCards = document.querySelectorAll('.product-card');
+  productCards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      gsap.to(card, { scale: 1.02, duration: 0.3, ease: 'power2.out' });
+    });
+    card.addEventListener('mouseleave', () => {
+      gsap.to(card, { scale: 1, duration: 0.3, ease: 'power2.out' });
+    });
+  });
+  
+  // Counter animation
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    const target = parseInt(counter.getAttribute('data-target') || '0');
+    
+    ScrollTrigger.create({
+      trigger: counter,
+      start: 'top 90%',
+      onEnter: () => {
+        gsap.to(counter, {
+          innerText: target,
+          duration: 2,
+          snap: { innerText: 1 },
+          ease: 'power2.out'
+        });
+      },
+      once: true
+    });
+  });
+</script>
